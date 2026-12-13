@@ -1,0 +1,13 @@
+<!-- Headless ROS side of the ROS Reality demo. The Baxter robot is replaced by
+     robot_state_publisher on the bundled Baxter URDF (joint states come from
+     docker/joint_wave.py); rosbridge is what the Unity WebsocketClient talks to.
+     run_demo.sh also starts the upstream ros_reality_bridge node (unityNode.py). -->
+<launch>
+  <arg name="urdf" />
+  <arg name="port" default="9090" />
+  <param name="robot_description" textfile="$(arg urdf)" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch">
+    <arg name="port" value="$(arg port)" />
+  </include>
+</launch>

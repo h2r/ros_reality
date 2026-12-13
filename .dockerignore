@@ -1,0 +1,9 @@
+.git
+Library
+*.exe
+UnityPlayer.dll
+ros_reality_Data/*.assets
+ros_reality_Data/level0*
+ros_reality_Data/Resources
+ros_reality_Data/Mono
+ros_reality_Data/Plugins
